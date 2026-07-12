@@ -6,11 +6,15 @@ const Driver = require("../models/Driver");
 exports.createDriver = async (req, res) => {
   try {
     const {
+      user,
       name,
       licenseNumber,
       licenseCategory,
       licenseExpiryDate,
       contactNumber,
+      emergencyContact,
+      yearsOfExperience,
+      remarks,
     } = req.body;
 
     // Required Fields
@@ -44,12 +48,22 @@ exports.createDriver = async (req, res) => {
       status = "Suspended";
     }
 
+    // Use provided user ID or fall back to the logged-in admin user
+    console.log("DEBUG: req.user is", req.user);
+    const linkedUser = user || (req.user && req.user._id);
+    console.log("DEBUG: linkedUser is", linkedUser);
+
     const driver = await Driver.create({
+      user: linkedUser,
+
       name,
       licenseNumber,
       licenseCategory,
       licenseExpiryDate,
       contactNumber,
+      emergencyContact,
+      yearsOfExperience: yearsOfExperience || 0,
+      remarks: remarks || "",
       safetyScore: 100,
       status,
     });
@@ -66,6 +80,7 @@ exports.createDriver = async (req, res) => {
     });
   }
 };
+
 
 // =======================
 // Get All Drivers

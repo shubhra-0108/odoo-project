@@ -189,14 +189,13 @@ driverSchema.virtual("successRate").get(function () {
 // ===============================
 
 // Suspend if license expired
-driverSchema.pre("save", function (next) {
+driverSchema.pre("save", function () {
 
   if (this.licenseExpiryDate < new Date()) {
     this.status = "Suspended";
   }
 
-  next();
-
 });
+
 
 module.exports = mongoose.model("Driver", driverSchema);

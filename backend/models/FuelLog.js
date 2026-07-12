@@ -128,7 +128,7 @@ const fuelLogSchema = new mongoose.Schema(
 // Auto Calculate Price Per Liter
 // ======================================
 
-fuelLogSchema.pre("save", function (next) {
+fuelLogSchema.pre("save", function () {
 
   if (
     this.liters > 0 &&
@@ -139,9 +139,8 @@ fuelLogSchema.pre("save", function (next) {
     );
   }
 
-  next();
-
 });
+
 
 // ======================================
 // Virtual

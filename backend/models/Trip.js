@@ -158,7 +158,7 @@ tripSchema.virtual("tripDuration").get(function () {
 // ----------------------------
 // Auto Calculate Operational Cost
 // ----------------------------
-tripSchema.pre("save", function (next) {
+tripSchema.pre("save", function () {
   this.operationalCost =
     this.fuelCost +
     this.maintenanceCost;
@@ -171,8 +171,7 @@ tripSchema.pre("save", function (next) {
       this.actualDistance /
       this.fuelUsed;
   }
-
-  next();
 });
+
 
 module.exports = mongoose.model("Trip", tripSchema);
