@@ -4,6 +4,11 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 
+const advancedRoutes = require("./routes/advancedRoutes");
+const vehicleRoutes = require("./routes/vehicleRoutes");
+const tripRoutes = require("./routes/tripRoutes");
+const driverRoutes = require("./routes/driverRoutes");
+
 dotenv.config();
 
 connectDB();
@@ -16,6 +21,11 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("TransitOps Backend Running...");
 });
+
+app.use("/api/advanced", advancedRoutes);
+app.use("/api/vehicles", vehicleRoutes);
+app.use("/api/trips", tripRoutes);
+app.use("/api/drivers", driverRoutes);
 
 const PORT = process.env.PORT || 5000;
 
